@@ -65,8 +65,8 @@ const processNewOrganizationForm = async (req, res) => {
             req.flash('error', error.msg);
         });
 
-        // Redirect back to the edit organization form
-        return res.redirect('/edit-organization/' + req.params.id);
+        // Redirect back to the new organization form
+        return res.redirect('/new-organization');
     }
 
 
@@ -88,6 +88,18 @@ const showEditOrganizationForm = async (req, res) => {
 
 const processEditOrganizationForm = async (req, res) => {
     const organizationId = req.params.id;
+
+    // Check for validation errors
+    const results = validationResult(req);
+    if (!results.isEmpty()) {
+        results.array().forEach((error) => {
+            req.flash('error', error.msg);
+        });
+
+        // Redirect back to the edit form for this organization
+        return res.redirect('/edit-organization/' + organizationId);
+    }
+
     const { name, description, contactEmail, logoFilename } = req.body;
 
     await updateOrganization(organizationId, name, description, contactEmail, logoFilename);
