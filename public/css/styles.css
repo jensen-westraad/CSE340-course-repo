@@ -231,6 +231,7 @@ form {
 
 .form-group input[type="text"],
 .form-group input[type="email"],
+.form-group input[type="password"],
 .form-group input[type="date"],
 .form-group select,
 .form-group textarea {
@@ -324,4 +325,48 @@ button:focus-visible {
         width: calc(100% - 2 * var(--space-lg));
         max-width: calc(var(--max-width) - 2 * var(--space-lg));
     }
+}
+
+/* ---------- 12. Tables ---------- */
+main table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin: var(--space-md) 0;
+}
+
+main th,
+main td {
+    padding: 0.85rem var(--space-md);
+    text-align: left;
+    overflow-wrap: anywhere;
+    /* long emails wrap instead of overflowing */
+}
+
+main thead th {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-weight: 600;
+    border-bottom: 4px solid var(--color-accent);
+}
+
+main tbody tr {
+    border-bottom: 1px solid var(--color-border);
+}
+
+main tbody tr:nth-child(even) {
+    background-color: var(--color-bg);
+    /* alternating row shading */
+}
+
+main tbody tr:hover {
+    background-color: #e3f4ea;
+    /* row highlight on hover */
+}
+
+main tbody tr:last-child {
+    border-bottom: none;
 }
